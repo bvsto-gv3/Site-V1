@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nom du Studio – Création de sites web pour commerçants et artisans</title>
+<meta name="description" content="Création et refonte de sites internet pour commerçants, artisans, indépendants et petites entreprises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+:root{
+  --bg:#101114; --surface:#35383D; --muted:#A5A9B0;
+  --orange:#FF6B24; --blue:#168BFF; --text:#F4F4F5;
+  --card:rgba(53,56,61,.35); --line:rgba(165,169,176,.18);
+  --display:'Syne','Segoe UI',system-ui,sans-serif;
+  --body:'DM Sans','Segoe UI',system-ui,sans-serif;
+  --mx:50%; --my:30%;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px;color-scheme:dark}
+body{background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--body);overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1100px,92%);margin:auto}
+section{padding:96px 0}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.01em}
+h2{font-size:clamp(1.8rem,4.5vw,2.8rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:40px}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:opacity .6s,visibility .6s}
+#intro.out{opacity:0;visibility:hidden}
+#intro b{font:800 clamp(2rem,8vw,4.5rem)/1 var(--display);opacity:0;animation:intro 1.6s ease forwards}
+#intro small{position:absolute;bottom:28px;color:var(--muted);font-size:.85rem}
+@keyframes intro{0%{opacity:0;letter-spacing:.3em;text-shadow:0 0 0 var(--orange)}60%{opacity:1;letter-spacing:0;text-shadow:0 0 40px var(--orange)}100%{opacity:1;text-shadow:0 0 18px rgba(255,107,36,.5)}}
+
+/* Nav */
+header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(16,17,20,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.2rem var(--display);text-decoration:none}
+.logo i{color:var(--orange);font-style:normal}
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav ul a{text-decoration:none;color:var(--muted);transition:color .2s}
+nav ul a:hover{color:var(--text)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);width:44px;height:44px;border-radius:10px;font-size:1.3rem;cursor:pointer}
+
+/* Boutons */
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font:700 1rem var(--body);text-decoration:none;border:1px solid transparent;cursor:pointer;position:relative;overflow:hidden;transition:transform .2s,box-shadow .3s}
+.btn.main{background:var(--orange);color:#101114}
+.btn.main:hover{box-shadow:0 0 28px rgba(255,107,36,.55);transform:translateY(-2px)}
+.btn.ghost{border-color:var(--muted);color:var(--text);background:transparent}
+.btn.ghost:hover{border-color:var(--blue);box-shadow:0 0 22px rgba(22,139,255,.35);transform:translateY(-2px)}
+.row{display:flex;flex-wrap:wrap;gap:14px}
+
+/* Hero */
+.hero{min-height:100svh;display:flex;align-items:center;position:relative;padding-top:110px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(520px circle at var(--mx) var(--my),rgba(255,107,36,.2),transparent 70%),
+  radial-gradient(700px circle at calc(100% - var(--mx)) calc(100% - var(--my)),rgba(22,139,255,.16),transparent 70%);transition:background .15s}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.35;pointer-events:none;will-change:transform}
+.o1{width:300px;height:300px;background:var(--orange);top:12%;right:8%;animation:float 14s ease-in-out infinite}
+.o2{width:340px;height:340px;background:var(--blue);bottom:6%;left:-6%;animation:float 18s ease-in-out infinite reverse}
+@keyframes float{50%{transform:translate(30px,-40px)}}
+.hero .wrap{position:relative}
+.hero h1{font-size:clamp(2.4rem,7.5vw,5.4rem);font-weight:800;max-width:15ch;margin-bottom:24px}
+.hero h1 span{display:inline-block}
+.js .hero h1 span{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.go .hero h1 span{opacity:1;transform:none}
+.hero p{color:var(--muted);font-size:1.2rem;max-width:52ch;margin-bottom:34px}
+.js .hero p,.js .hero .row{opacity:0;transition:opacity .8s .9s}
+.go .hero p,.go .hero .row{opacity:1}
+
+/* Reveal au défilement */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+
+/* Cartes */
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.card::after{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--cx,50%) var(--cy,0%),rgba(22,139,255,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover{border-color:rgba(255,107,36,.55);transform:translateY(-4px)}
+.card:hover::after{opacity:1}
+.card h3{font-size:1.25rem;margin:14px 0 8px}
+.card p{color:var(--muted);font-size:.98rem}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,107,36,.12);color:var(--orange)}
+.ico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* Projets */
+.proj{padding:0}
+.thumb{height:170px;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.thumb .bar{height:22px;background:rgba(0,0,0,.35);display:flex;gap:5px;align-items:center;padding-left:10px}
+.thumb .bar i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.6}
+.thumb .scr{flex:1;display:grid;place-items:center;font:700 1.3rem var(--display);color:rgba(255,255,255,.92)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.pb{padding:22px 24px 26px}
+.badge{display:inline-block;font-size:.78rem;font-weight:700;color:var(--orange);border:1px solid rgba(255,107,36,.5);border-radius:99px;padding:2px 12px;margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tags span{font-size:.82rem;color:var(--muted);background:rgba(165,169,176,.1);border-radius:8px;padding:3px 10px}
+.pb a{display:inline-block;margin-top:14px;color:var(--blue);font-weight:700}
+
+/* À propos */
+.about{display:grid;gap:40px;grid-template-columns:1.3fr 1fr;align-items:start}
+.about p{color:var(--muted);margin-bottom:16px}
+.skills{list-style:none;padding:0;display:grid;gap:12px}
+.skills li{border-left:2px solid var(--blue);padding:4px 0 4px 16px}
+.skills small{display:block;color:var(--muted)}
+
+/* Contact */
+form{display:grid;gap:16px;max-width:560px}
+label{display:grid;gap:6px;font-weight:500}
+input,textarea{background:rgba(53,56,61,.5);border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,139,255,.25)}
+.err{color:#ff9b7a;font-size:.88rem;min-height:1.1em}
+#ok{color:var(--text);background:rgba(22,139,255,.14);border:1px solid var(--blue);border-radius:10px;padding:12px 14px}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.92rem}
+
+@media(max-width:760px){
+  section{padding:72px 0}
+  .burger{display:block}
+  nav ul{position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+  nav ul.open{display:flex}
+  nav ul a{display:block;padding:16px 4%}
+  .about{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .js .rv,.js .hero h1 span,.js .hero p,.js .hero .row{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="intro" role="button" tabindex="0" aria-label="Passer l'introduction">
+  <b data-site="name">Nom du Studio</b>
+  <small>Cliquer pour passer</small>
+</div>
+
+<header>
+  <nav class="wrap" aria-label="Navigation principale">
+    <a class="logo" href="#accueil"><span data-site="name">Nom du Studio</span><i>.</i></a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <ul id="menu">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#apropos">À propos</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+  <div class="orb o1" data-depth="30"></div>
+  <div class="orb o2" data-depth="-20"></div>
+  <div class="wrap">
+    <h1 id="title">Des sites web clairs, modernes et faits pour votre activité.</h1>
+    <p data-site="tagline">Je crée et je modernise les sites des commerçants, artisans et petites entreprises : lisibles sur téléphone, simples à comprendre, soignés dans le détail.</p>
+    <div class="row">
+      <a class="btn main" href="#projets">Voir les projets</a>
+      <a class="btn ghost" href="#contact">Me contacter</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 class="rv">Ce que je peux faire pour vous</h2>
+    <p class="lead rv">Des prestations simples, pensées pour qu'un client vous trouve, comprenne votre offre et vous contacte.</p>
+    <div class="grid" id="services-grid"></div>
+  </div>
+</section>
+
+<section id="projets">
+  <div class="wrap">
+    <h2 class="rv">Projets</h2>
+    <p class="lead rv">Pour l'instant, ces trois projets sont des concepts de démonstration, pas des clients réels. Ils montrent ma façon de travailler.</p>
+    <div class="grid" id="projects-grid"></div>
+  </div>
+</section>
+
+<section id="apropos">
+  <div class="wrap about">
+    <div class="rv">
+      <h2>À propos</h2>
+      <p>Je suis étudiant en Bac Pro CIEL (Cybersécurité, Informatique et Réseaux, Électronique et Communication). L'informatique, la technique et la création numérique me passionnent.</p>
+      <p>Je débute dans la création de sites web et j'apprends en construisant de vrais projets. Ma formation me donne le goût du travail propre et de la sécurité, et je mets cette rigueur dans chaque site.</p>
+    </div>
+    <ul class="skills rv">
+      <li>Formation<small>Bac Pro CIEL</small></li>
+      <li>Ce que je fais<small>Sites vitrines, refontes, adaptation mobile</small></li>
+      <li>Ma méthode<small>Écouter, proposer, tester, améliorer</small></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2 class="rv">Parlons de votre site</h2>
+    <p class="lead rv">Décrivez-moi votre activité et ce que vous attendez. Je vous réponds par email.</p>
+    <form id="form" class="rv" novalidate>
+      <label>Nom<input id="f-name" autocomplete="name"><span class="err"></span></label>
+      <label>Email<input id="f-mail" type="email" autocomplete="email"><span class="err"></span></label>
+      <label>Message<textarea id="f-msg" rows="5"></textarea><span class="err"></span></label>
+      <button class="btn main" type="submit">Envoyer le message</button>
+      <p id="ok" hidden>Votre application mail s'ouvre avec le message prêt à envoyer. Il ne reste qu'à valider.</p>
+    </form>
+    <p class="lead" style="margin:24px 0 0">Ou écrivez-moi directement : <a id="mail-link" href="#"></a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="year"></span> <span data-site="name">Nom du Studio</span>. Tous droits réservés.</div></footer>
+
+<script>
+/* ================= À MODIFIER ICI ================= */
+const SITE = {
+  name: "BVSTO",              // nom provisoire : à changer ici
+  tagline: "Je crée et je modernise les sites des commerçants, artisans et petites entreprises : lisibles sur téléphone, simples à comprendre, soignés dans le détail.",
+  email: "victor.rebaudet@gmail.fr"         // remplacez par votre vraie adresse
+};
+
+const SERVICES = [
+  {icon:'<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/>', title:"Sites vitrines", text:"Un site clair qui présente votre activité, vos horaires et vos coordonnées, pour que vos clients vous trouvent."},
+  {icon:'<path d="M21 12a9 9 0 1 1-3-6.7M21 4v5h-5"/>', title:"Refonte de site", text:"Votre site actuel est daté ou lent ? Je le modernise en gardant ce qui fonctionne."},
+  {icon:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', title:"Adaptation mobile", text:"Un affichage confortable sur téléphone, tablette et ordinateur, là où vos clients vous cherchent."},
+  {icon:'<path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/>', title:"Design et confort de lecture", text:"Une mise en page soignée et une navigation simple, pour donner envie de rester et de vous contacter."}
+];
+
+/* Pour ajouter un projet : copiez un bloc {…} et modifiez-le.
+   Ajoutez  image:"images/mon-projet.jpg"  pour afficher une vraie capture. */
+const PROJECTS = [
+  {title:"Boulangerie du Coin", category:"Commerce de proximité", text:"Site vitrine avec produits du jour, horaires et plan d'accès.", tags:["Vitrine","Mobile"], c1:"#8a3d12", c2:"#3a2a1c", concept:true, link:""},
+  {title:"Salon Élégance", category:"Coiffure", text:"Présentation des prestations, tarifs affichés et bouton de prise de contact.", tags:["Vitrine","Contact"], c1:"#12467a", c2:"#1b2330", concept:true, link:""},
+  {title:"Atelier Durand", category:"Artisan", text:"Galerie de réalisations et présentation du savoir-faire.", tags:["Galerie","Refonte"], c1:"#5a3a22", c2:"#1d2b3d", concept:true, link:""}
+];
+/* ================================================== */
+
+const $ = (s, r=document) => r.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Nom, accroche, email
+document.querySelectorAll('[data-site=name]').forEach(e => e.textContent = SITE.name);
+document.querySelector('[data-site=tagline]').textContent = SITE.tagline;
+document.title = SITE.name + " – Création de sites web pour commerçants et artisans";
+const ml = $('#mail-link'); ml.href = 'mailto:' + SITE.email; ml.textContent = SITE.email;
+$('#year').textContent = new Date().getFullYear();
+
+// Services
+$('#services-grid').innerHTML = SERVICES.map(s => `<article class="card rv"><div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">${s.icon}</svg></div><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
+
+// Projets
+$('#projects-grid').innerHTML = PROJECTS.map(p => `
+<article class="card proj rv">
+  <div class="thumb"><div class="bar"><i></i><i></i><i></i></div>
+  ${p.image ? `<img src="${esc(p.image)}" alt="Aperçu du projet ${esc(p.title)}" loading="lazy">` : `<div class="scr" style="background:linear-gradient(135deg,${p.c1},${p.c2})">${esc(p.title)}</div>`}</div>
+  <div class="pb">${p.concept ? '<span class="badge">Projet concept</span>' : ''}
+  <h3 style="margin-top:0">${esc(p.title)}</h3><p>${esc(p.category)} · ${esc(p.text)}</p>
+  <div class="tags">${p.tags.map(t => `<span>${esc(t)}</span>`).join('')}</div>
+  ${p.link ? `<a href="${esc(p.link)}" target="_blank" rel="noopener">Voir le site</a>` : ''}</div>
+</article>`).join('');
+
+// Titre mot par mot
+const h1 = $('#title');
+h1.setAttribute('aria-label', h1.textContent);
+h1.innerHTML = h1.textContent.split(' ').map((w,i) => `<span aria-hidden="true" style="transition-delay:${i*90}ms">${esc(w)}</span>`).join(' ');
+
+// Introduction (une fois par session, ignorable)
+const intro = $('#intro');
+let seen = false;
+try { seen = sessionStorage.getItem('intro') === '1'; } catch(e) {}
+function start(){ intro.classList.add('out'); document.body.classList.add('go'); try{sessionStorage.setItem('intro','1')}catch(e){} }
+if (seen || reduce) { intro.remove(); document.body.classList.add('go'); }
+else {
+  const t = setTimeout(start, 1800);
+  const skip = () => { clearTimeout(t); start(); };
+  intro.addEventListener('click', skip);
+  intro.addEventListener('keydown', e => { if (e.key==='Enter'||e.key===' ') skip(); });
+}
+
+// Menu mobile
+const burger = $('.burger'), menu = $('#menu');
+burger.addEventListener('click', () => {
+  const o = menu.classList.toggle('open');
+  burger.setAttribute('aria-expanded', o);
+});
+menu.addEventListener('click', e => { if (e.target.tagName==='A') { menu.classList.remove('open'); burger.setAttribute('aria-expanded', false); } });
+
+// Apparition au défilement
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+// Lueur et parallaxe (souris uniquement, pas sur tactile)
+if (fine && !reduce) {
+  const hero = $('.hero'), orbs = [...document.querySelectorAll('.orb')];
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    hero.style.setProperty('--mx', x*100 + '%'); hero.style.setProperty('--my', y*100 + '%');
+    orbs.forEach(o => { const d = +o.dataset.depth; o.style.translate = `${(x-.5)*d}px ${(y-.5)*d}px`; });
+  });
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('pointermove', e => {
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--cx', e.clientX - r.left + 'px'); c.style.setProperty('--cy', e.clientY - r.top + 'px');
+  }));
+}
+
+// Formulaire (sans serveur : ouvre l'application mail)
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('#f-name'), m = $('#f-mail'), g = $('#f-msg');
+  const rules = [[n, n.value.trim().length >= 2, "Indiquez votre nom."],
+                 [m, /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value), "Indiquez une adresse email valide."],
+                 [g, g.value.trim().length >= 10, "Écrivez un message d'au moins 10 caractères."]];
+  let ok = true;
+  rules.forEach(([el, valid, msg]) => { el.nextElementSibling.textContent = valid ? '' : msg; if (!valid) ok = false; });
+  if (!ok) return;
+  const sub = encodeURIComponent('Contact depuis le site – ' + n.value.trim());
+  const body = encodeURIComponent(g.value.trim() + '\n\n' + n.value.trim() + '\n' + m.value.trim());
+  $('#ok').hidden = false;
+  location.href = `mailto:${SITE.email}?subject=${sub}&body=${body}`;
+});
+</script>
+</body>
+</html>
